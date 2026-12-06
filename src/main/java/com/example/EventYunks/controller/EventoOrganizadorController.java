@@ -67,6 +67,31 @@ public class EventoOrganizadorController {
         return "estadisticas";
     }
 
+
+    //Esta ruta nueva se encarga de redirigir a la pantalla de validación de ticket (que nomás es un mensaje xd)
+    @GetMapping("/organizador/tickets/validar")
+    public String mostrarValidacionTicket(@RequestParam("codigo") String codigo, Model model) {
+        model.addAttribute("codigo", codigo);
+        return "validar-ticket";
+    }
+    //Método que usa el validarTicket del service para retornar un mensaje de éxito o fracaso
+    @PostMapping("/organizador/tickets/validar")
+    public String validarTicket(@RequestParam("codigo") String codigo, Model model) {
+        Organizador organizador = organizadorService.obtenerOrganizadorActual();
+        model.addAttribute("codigo", codigo);
+        if (!Boolean.TRUE.equals(organizador.getActivo())) {
+            model.addAttribute("error", "La cuenta del organizador está desactivada");
+            return "validar-ticket";
+        }
+        try {
+            ticketService.validarTicket(codigo, organizador.getId());
+            model.addAttribute("mensajeBien", "El ticket fue validado correctamente");
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
+        }
+        return "validar-ticket";
+    }
+
     @ModelAttribute("borrador")
     public EventoBorradorDTO nuevoBorrador() {
         return new EventoBorradorDTO();

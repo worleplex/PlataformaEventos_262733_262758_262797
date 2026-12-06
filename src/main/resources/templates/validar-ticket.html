@@ -1,0 +1,27 @@
+<th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main})}">
+    <title>Validación de ticket - EventYunks</title>
+    <main class="contenedor">
+        <div class="formulario">
+            <h1>Validación de ticket</h1>
+            <section class="aviso exito" th:if="${mensajeBien != null}">
+                <h2>Acceso permitido</h2>
+                <p th:text="${mensajeBien}"></p>
+                <p>Estado: USADO</p>
+            </section>
+            <section class="aviso fallo" th:if="${error != null}">
+                <h2>✕ Acceso rechazado</h2>
+                <p th:text="${error}"></p>
+            </section>
+            <form th:if="${mensajeBien == null and error == null}" th:action="@{/organizador/tickets/validar}" method="post">
+                <input type="hidden" name="codigo" th:value="${codigo}">
+                <p>Confirma la validación del ticket.</p>
+                <button class="boton" type="submit">
+                    Validar acceso
+                </button>
+            </form>
+            <div class="acciones">
+                <a class="boton secundario" th:href="@{/organizador/eventos}">Volver al panel</a>
+            </div>
+        </div>
+    </main>
+</th:block>
