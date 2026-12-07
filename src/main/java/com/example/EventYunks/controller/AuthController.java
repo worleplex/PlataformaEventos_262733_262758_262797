@@ -33,23 +33,25 @@ public class AuthController {
 
         Usuario usuario = usuarioService.autenticarUsuario(correo, contrasenia);
 
-        if (usuario != null) {
+        String rol = null;
+        String destino = null;
+        if (usuario instanceof Administrador) {
+            rol = "ADMIN";
+            destino = "redirect:/admin/eventos";
+        } else if (usuario instanceof Organizador) {
+            rol = "ORGANIZADOR";
+            destino = "redirect:/organizador/eventos";
+        }
+
+        if (rol != null) {
             request.changeSessionId();
             session.setAttribute("usuario_id", usuario.getId());
-            if (usuario instanceof Administrador) {
-                session.setAttribute("rol", "ADMIN");
-                return "redirect:/admin/eventos";
-            }
-            if (usuario instanceof Organizador) {
-                session.setAttribute("rol", "ORGANIZADOR");
-                return "redirect:/organizador/eventos";
-            }
-            session.setAttribute("rol", "ASISTENTE");
-            return "redirect:/catalogo.html";
-        } else {
-            model.addAttribute("error", "Usuario Incorrecto");
-            return "index";
+            session.setAttribute("rol", rol);
+            return destino;
         }
+
+        model.addAttribute("error", "Usuario Incorrecto");
+        return "index";
     }
 
     @GetMapping("/logout")

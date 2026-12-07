@@ -1,8 +1,10 @@
 package com.example.EventYunks.controller;
 
+import com.example.EventYunks.dto.BoletoBorradorDTO;
 import com.example.EventYunks.dto.EventoBorradorDTO;
 import com.example.EventYunks.model.Evento;
 import com.example.EventYunks.model.Organizador;
+import com.example.EventYunks.model.Recinto;
 import com.example.EventYunks.model.enums.EstadoEvento;
 import com.example.EventYunks.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +19,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -127,9 +130,9 @@ public class EventoOrganizadorController {
     public String guardarDatosGenerales(@ModelAttribute("borrador") EventoBorradorDTO borrador, @RequestParam("accion") String accion,
                                         @RequestParam(name = "imagen", required = false) MultipartFile imagen,
                                         Model model, SessionStatus sessionStatus, RedirectAttributes flash) {
-        if (accion.equals("recinto")) {
+        if (accion.equals("recinto") || accion.equals("artistas")) {
             eventoService.guardarImagenBorrador(borrador, imagen);
-            return REDIRECT_PASO_RECINTO;
+            return accion.equals("recinto") ? REDIRECT_PASO_RECINTO : REDIRECT_PASO_ARTISTAS;
         }
         boolean editando = borrador.getEventoId() != null;
         boolean accionValida = accion.equals("borrador") || accion.equals("publicar") || (accion.equals("guardar") && editando);
@@ -189,12 +192,27 @@ public class EventoOrganizadorController {
     }
 
     @PostMapping("/organizador/eventos/nuevo/recinto")
-    public String guardarBoletos(@ModelAttribute("borrador") EventoBorradorDTO borrador) {
-        if (borrador.getRecintoId() == null) {
+    public String guardarBoletos(@ModelAttribute("borrador") EventoBorradorDTO borrador, Model model) {
+        Recinto recinto = borrador.getRecintoId() == null ? null : recintoService.buscarPorId(borrador.getRecintoId()).orElse(null);
+        if (recinto == null) {
             return REDIRECT_PASO_RECINTO + "?error=sinRecinto";
         }
-
-        return REDIRECT_PASO_ARTISTAS;
+        int zonas = recinto.getCroquis().getZonas().size();
+        List<String> errores = new ArrayList<>();
+        for (int i = 0; i < zonas; i++) {
+            BoletoBorradorDTO b = i < borrador.getBoletos().size() ? borrador.getBoletos().get(i) : null;
+            if (b == null || b.getTipo() == null || b.getPrecio() == null || b.getCantidad() == null) {
+                errores.add("Captura nombre, precio y capacidad del boleto de cada zona del recinto.");
+                break;
+            }
+        }
+        if (!errores.isEmpty()) {
+            model.addAttribute("errores", errores);
+            model.addAttribute("recintos", recintoService.listarTodos());
+            model.addAttribute("recintoSeleccionado", recinto);
+            return VISTA_RECINTO;
+        }
+        return REDIRECT_PASO_DATOS;
     }
     @GetMapping("/organizador/eventos/nuevo/artistas")
     public String mostrarArtistas(@ModelAttribute("borrador") EventoBorradorDTO borrador, @RequestParam(name = "buscar", required = false) String buscar, Model model) {

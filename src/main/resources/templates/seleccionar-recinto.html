@@ -5,6 +5,11 @@
     <section class="aviso fallo" th:if="${param.error != null}">
         <p>Selecciona un recinto antes de continuar.</p>
     </section>
+    <section class="aviso fallo" th:if="${errores != null}">
+        <ul>
+            <li th:each="e : ${errores}" th:text="${e}"></li>
+        </ul>
+    </section>
     <div class="recinto-columnas">
         <div>
             <h2>Recintos disponibles</h2>
@@ -12,19 +17,17 @@
             <form th:action="@{/organizador/eventos/nuevo/recinto/seleccionar}" method="post" th:unless="${#lists.isEmpty(recintos)}">
                 <ul class="lista-vertical">
                     <li th:each="r : ${recintos}">
-                        <label class="tarjeta fila">
-                            <input type="radio" name="recintoId" th:value="${r.id}"
-                                   th:checked="${borrador.recintoId == r.id}" required>
+                        <button class="tarjeta fila" type="submit" name="recintoId" th:value="${r.id}"
+                                th:classappend="${borrador.recintoId == r.id} ? 'seleccionada'">
                             <span class="avatar" th:text="${#strings.toUpperCase(#strings.substring(r.nombre, 0, 1))}">FC</span>
                             <span>
                                 <strong th:text="${r.nombre}">Foro Centro</strong>
                                 <small th:text="${r.direccion.resumen}">Calle Reforma 123, Ciudad de México</small>
                             </span>
-                            <span class="etiqueta">Seleccionado</span>
-                        </label>
+                            <span class="etiqueta" th:if="${borrador.recintoId == r.id}">Seleccionado</span>
+                        </button>
                     </li>
                 </ul>
-                <button class="boton secundario" type="submit">Seleccionar recinto</button>
             </form>
         </div>
 
@@ -49,7 +52,7 @@
 
     <form th:if="${recintoSeleccionado != null}" th:action="@{/organizador/eventos/nuevo/recinto}" method="post">
         <div class="rejilla">
-            <details th:each="zona, i : ${recintoSeleccionado.croquis.zonas}" th:open="${i.first}">
+            <details th:each="zona, i : ${recintoSeleccionado.croquis.zonas}" th:open="${i.first or errores != null}">
                 <summary th:text="${zona.nombre}">Sección 1</summary>
                 <input type="hidden" th:name="|boletos[${i.index}].boletoId|" th:value="${borrador.boletos.size() > i.index ? borrador.boletos[i.index].boletoId : null}">
                 <div class="campo">
@@ -62,7 +65,7 @@
                 </div>
                 <div class="campo">
                     <label th:for="|cantidad-${i.index}|">Capacidad máxima de ese tipo</label>
-                    <input th:id="|cantidad-${i.index}|" th:name="|boletos[${i.index}].cantidad|" type="number" min="0" placeholder="Ej. 10" th:value="${borrador.boletos.size() > i.index ? borrador.boletos[i.index].cantidad : null}">
+                    <input th:id="|cantidad-${i.index}|" th:name="|boletos[${i.index}].cantidad|" type="number" min="1" placeholder="Ej. 10" th:value="${borrador.boletos.size() > i.index ? borrador.boletos[i.index].cantidad : null}">
                 </div>
                 <div class="campo">
                     <label th:for="|beneficios-${i.index}|">Descripción de beneficios</label>
@@ -71,7 +74,7 @@
             </details>
         </div>
         <div class="acciones">
-            <button class="boton" type="submit">Continuar con los artistas</button>
+            <button class="boton" type="submit">Guardar selección</button>
             <a class="boton secundario" th:href="@{/organizador/eventos/nuevo/datos}">Volver</a>
         </div>
     </form>

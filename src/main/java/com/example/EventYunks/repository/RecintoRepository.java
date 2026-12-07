@@ -12,10 +12,10 @@ import java.util.List;
 @Repository
 public interface RecintoRepository extends JpaRepository<Recinto, Long> {
 
-    @EntityGraph(attributePaths = {"direccion", "croquis", "croquis.zonas"})
+    @EntityGraph(attributePaths = {"direccion", "croquis"})
     List<Recinto> findAllByOrderByNombreAsc();
 
-    @EntityGraph(attributePaths = {"direccion", "croquis", "croquis.zonas"})
+    @EntityGraph(attributePaths = {"direccion", "croquis"})
     @Query("SELECT r FROM Recinto r WHERE LOWER(r.nombre) LIKE LOWER(CONCAT('%', :palabra, '%')) " +
             "OR LOWER(r.direccion.ciudad) LIKE LOWER(CONCAT('%', :palabra, '%')) ORDER BY r.nombre")
     List<Recinto> buscarPorNombreOCiudad(@Param("palabra") String palabra);

@@ -55,9 +55,9 @@ INSERT INTO croquis (nombre, capacidad)
 SELECT d.nombre, d.capacidad
 FROM (
          SELECT 'Foro Centro'    AS nombre, 60  AS capacidad UNION ALL
-         SELECT 'Teatro Mediano' AS nombre, 140 AS capacidad UNION ALL
-         SELECT 'Sala Pequeña'   AS nombre, 40  AS capacidad UNION ALL
-         SELECT 'Arena Grande'   AS nombre, 340 AS capacidad
+         SELECT 'Teatro Mediano' AS nombre, 80  AS capacidad UNION ALL
+         SELECT 'Sala Pequeña'   AS nombre, 70  AS capacidad UNION ALL
+         SELECT 'Arena Grande'   AS nombre, 90  AS capacidad
      ) d
 WHERE NOT EXISTS (SELECT 1 FROM croquis c WHERE c.nombre = d.nombre);
 
@@ -88,12 +88,12 @@ FROM (
          SELECT 'Foro Centro'    AS croquis, 'VIP'        AS zona, 2  AS filas, 5  AS por_fila, 1 AS ord UNION ALL
          SELECT 'Foro Centro'    AS croquis, 'General'    AS zona, 5  AS filas, 10 AS por_fila, 2 AS ord UNION ALL
          SELECT 'Teatro Mediano' AS croquis, 'Preferente' AS zona, 4  AS filas, 10 AS por_fila, 3 AS ord UNION ALL
-         SELECT 'Teatro Mediano' AS croquis, 'General'    AS zona, 10 AS filas, 10 AS por_fila, 4 AS ord UNION ALL
-         SELECT 'Sala Pequeña'   AS croquis, 'General'    AS zona, 5  AS filas, 8  AS por_fila, 5 AS ord UNION ALL
-         SELECT 'Arena Grande'   AS croquis, 'VIP'        AS zona, 6  AS filas, 10 AS por_fila, 6 AS ord UNION ALL
-         SELECT 'Arena Grande'   AS croquis, 'General'    AS zona, 8  AS filas, 10 AS por_fila, 7 AS ord UNION ALL
-         SELECT 'Arena Grande'   AS croquis, 'Preferente' AS zona, 10 AS filas, 10 AS por_fila, 8 AS ord UNION ALL
-         SELECT 'Arena Grande'   AS croquis, 'Gradas'     AS zona, 10 AS filas, 10 AS por_fila, 9 AS ord
+         SELECT 'Teatro Mediano' AS croquis, 'General'    AS zona, 4  AS filas, 10 AS por_fila, 4 AS ord UNION ALL
+         SELECT 'Sala Pequeña'   AS croquis, 'General'    AS zona, 7  AS filas, 10 AS por_fila, 5 AS ord UNION ALL
+         SELECT 'Arena Grande'   AS croquis, 'VIP'        AS zona, 2  AS filas, 10 AS por_fila, 6 AS ord UNION ALL
+         SELECT 'Arena Grande'   AS croquis, 'General'    AS zona, 2  AS filas, 10 AS por_fila, 7 AS ord UNION ALL
+         SELECT 'Arena Grande'   AS croquis, 'Preferente' AS zona, 2  AS filas, 10 AS por_fila, 8 AS ord UNION ALL
+         SELECT 'Arena Grande'   AS croquis, 'Gradas'     AS zona, 3  AS filas, 10 AS por_fila, 9 AS ord
      ) d
          JOIN croquis c ON c.nombre = d.croquis
          JOIN zonas z   ON z.croquis_id = c.id AND z.nombre = d.zona
@@ -134,16 +134,16 @@ WHERE NOT EXISTS (SELECT 1 FROM recintos r WHERE r.nombre = d.nombre);
 INSERT INTO eventos (nombre, descripcion, fecha, recinto_id, categoria, url_imagen, estado, organizador_id)
 SELECT d.nombre, d.descripcion, d.fecha, r.id, d.categoria, d.imagen, d.estado, u.id
 FROM (
-         SELECT 'Encuentro de música' AS nombre, 'Encuentro de música en vivo en el Foro Centro con tres artistas invitados.' AS descripcion, TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 20 DAY), '19:00:00') AS fecha, 'Música' AS categoria, '/img/evento-musica.jpg' AS imagen, 'PUBLICADO' AS estado, 'produccionescentro@eventyunks.com' AS organizador, 'Foro Centro' AS recinto, 1 AS ord UNION ALL
-SELECT 'Noche de Rock en el Valle', 'Una noche de rock con bandas del noroeste del país.', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 3 DAY), '21:00:00'), 'Música', '/img/evento-bailey.jpg', 'PUBLICADO', 'eventosdelvalle@eventyunks.com', 'Auditorio del Valle', 2 UNION ALL
-SELECT 'Festival Electrónico Norte', 'Festival de música electrónica con escenario principal y zona VIP.', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 35 DAY), '20:00:00'), 'Música', '/img/evento-musica.jpg', 'PAUSADO', 'escenanorte@eventyunks.com', 'Arena Norte', 3 UNION ALL
-SELECT 'La casa de los espejos', 'Obra de teatro de suspenso en dos actos.', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 10 DAY), '20:00:00'), 'Teatro', '/img/evento-menchaca.jpg', 'PUBLICADO', 'eventosdelvalle@eventyunks.com', 'Teatro Sonora', 4 UNION ALL
-SELECT 'Clásico Regional de Fútbol', 'Partido de fútbol entre los equipos regionales más tradicionales.', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 40 DAY), '17:00:00'), 'Deportes', '/img/evento-bailey.jpg', 'CANCELADO', 'escenanorte@eventyunks.com', 'Arena Norte', 5 UNION ALL
-SELECT 'Concierto Acústico de Otoño', 'Presentación acústica en un ambiente íntimo.', TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 25 DAY), '20:00:00'), 'Música', '/img/evento-musica-oscuro.jpg', 'FINALIZADO', 'produccionescentro@eventyunks.com', 'Parque Alameda', 6 UNION ALL
-SELECT 'Festival Indie de Verano', 'Jornada de música indie con artistas emergentes.', TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 60 DAY), '18:00:00'), 'Música', '/img/evento-menchaca.jpg', 'FINALIZADO', 'produccionescentro@eventyunks.com', 'Foro Centro', 7 UNION ALL
-SELECT 'Taller de Stand-up', 'Taller práctico de comedia en vivo.', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 60 DAY), '19:30:00'), 'Teatro', NULL, 'BORRADOR', 'produccionescentro@eventyunks.com', 'Parque Alameda', 8 UNION ALL
-SELECT 'Gran Final de Pop', 'Gran final del certamen regional de música pop.', TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 10 DAY), '21:00:00'), 'Música', '/img/evento-musica.jpg', 'FINALIZADO', 'eventosdelvalle@eventyunks.com', 'Teatro Sonora', 9 UNION ALL
-SELECT 'Copa Valle de Baloncesto', 'Torneo de baloncesto con equipos de la región.', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 14 DAY), '18:00:00'), 'Deportes', '/img/evento-bailey.jpg', 'PUBLICADO', 'eventosdelvalle@eventyunks.com', 'Auditorio del Valle', 10
+         SELECT 'Encuentro de música' AS nombre, 'Encuentro de música en vivo en el Foro Centro con tres artistas invitados: la electrónica analógica de Luna Eléctrica, el rock alternativo de Los Cuervos del Norte y el indie pop íntimo de Sofía Marea. Una noche para escuchar sets completos, con visuales en vivo y acceso preferente en las primeras filas.' AS descripcion, TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 20 DAY), '19:00:00') AS fecha, 'Música' AS categoria, '/img/evento-musica.jpg' AS imagen, 'PUBLICADO' AS estado, 'produccionescentro@eventyunks.com' AS organizador, 'Foro Centro' AS recinto, 1 AS ord UNION ALL
+SELECT 'Noche de Rock en el Valle', 'Una noche de concierto con bandas de rock del noroeste del país. Los Cuervos del Norte y Bruma Roja comparten escenario con guitarras distorsionadas, sets largos y un cierre psicodélico en vivo. Ideal para quienes buscan un concierto intenso de principio a fin.', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 3 DAY), '21:00:00'), 'Música', '/img/evento-bailey.jpg', 'PUBLICADO', 'eventosdelvalle@eventyunks.com', 'Parque Alameda', 2 UNION ALL
+SELECT 'Festival Electrónico Norte', 'Festival de música electrónica con escenario principal y zona VIP. Luna Eléctrica y Neón Desierto llevan sintetizadores, house y techno melódico a una noche de concierto con visuales inmersivos, iluminación láser y sonido de gran formato.', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 35 DAY), '20:00:00'), 'Música', '/img/evento-musica.jpg', 'PAUSADO', 'escenanorte@eventyunks.com', 'Arena Norte', 3 UNION ALL
+SELECT 'Noche de Espejos', 'Concierto psicodélico con una puesta en escena de luces y espejos. Bruma Roja, Los Cuervos del Norte, Sofía Marea y Neón Desierto recorren el rock, el indie y la electrónica en una sola noche, con proyecciones en vivo y asientos de platea.', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 10 DAY), '20:00:00'), 'Música', '/img/evento-menchaca.jpg', 'PUBLICADO', 'eventosdelvalle@eventyunks.com', 'Teatro Sonora', 4 UNION ALL
+SELECT 'Gran Concierto Regional', 'Gran concierto con lo mejor de la música de la región: rock, pop y R&B en un mismo cartel con Los Cuervos del Norte, Valeria Costa, Marcos Vidal y Dúo Aurora. Contaba con gradas y zona preferente frente al escenario.', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 40 DAY), '17:00:00'), 'Música', '/img/evento-bailey.jpg', 'CANCELADO', 'escenanorte@eventyunks.com', 'Auditorio del Valle', 5 UNION ALL
+SELECT 'Concierto Acústico de Otoño', 'Presentación acústica en un ambiente íntimo con Sofía Marea y Dúo Aurora. Voces, guitarras y arreglos minimalistas para una noche tranquila de canciones cercanas, pensada para escuchar de cerca y sin prisas.', TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 25 DAY), '20:00:00'), 'Música', '/img/evento-musica-oscuro.jpg', 'FINALIZADO', 'produccionescentro@eventyunks.com', 'Parque Alameda', 6 UNION ALL
+SELECT 'Festival Indie de Verano', 'Jornada de música indie con artistas emergentes. Sofía Marea y Valeria Costa recorren el indie pop y el pop de autor en un concierto de tarde y noche con repertorio propio, ambiente relajado y mucho espacio para descubrir nuevas voces.', TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 60 DAY), '18:00:00'), 'Música', '/img/evento-menchaca.jpg', 'FINALIZADO', 'produccionescentro@eventyunks.com', 'Foro Centro', 7 UNION ALL
+SELECT 'Sesiones Acústicas en Vivo', 'Ciclo de conciertos acústicos en formato íntimo con Sofía Marea y Dúo Aurora. Cada sesión combina canciones propias, versiones y charla con el público en un ambiente cercano.', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 60 DAY), '19:30:00'), 'Música', NULL, 'BORRADOR', 'produccionescentro@eventyunks.com', 'Teatro Sonora', 8 UNION ALL
+SELECT 'Gran Final de Pop', 'Gran final del certamen regional de música pop. Valeria Costa, Marcos Vidal y Dúo Aurora cierran la competencia con un concierto de pop y R&B, con presentaciones en vivo, invitados especiales y la entrega del premio al ganador.', TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL 10 DAY), '21:00:00'), 'Música', '/img/evento-musica.jpg', 'FINALIZADO', 'eventosdelvalle@eventyunks.com', 'Auditorio del Valle', 9 UNION ALL
+SELECT 'Copa Valle de Bandas', 'Concierto de bandas y solistas de la región que compiten por el favor del público. Bruma Roja, Neón Desierto, Sofía Marea, Marcos Vidal y Dúo Aurora presentan sets cortos de rock, electrónica, pop y R&B, con zona preferente junto al escenario.', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL 14 DAY), '18:00:00'), 'Música', '/img/evento-bailey.jpg', 'PUBLICADO', 'eventosdelvalle@eventyunks.com', 'Arena Norte', 10
     ) d
     JOIN recintos r ON r.nombre = d.recinto
     JOIN usuarios u ON u.correo = d.organizador
@@ -159,17 +159,17 @@ FROM (
          SELECT 'Noche de Rock en el Valle', 'Preferente', 650.00, 40, 40, 'Zona preferente cerca del escenario.' UNION ALL
          SELECT 'Festival Electrónico Norte', 'General', 1200.00, 200, 200, 'Acceso general al festival.' UNION ALL
          SELECT 'Festival Electrónico Norte', 'VIP', 2500.00, 60, 60, 'Zona VIP con barra libre y vista privilegiada.' UNION ALL
-         SELECT 'La casa de los espejos', 'General', 250.00, 100, 100, 'Entrada general.' UNION ALL
-         SELECT 'La casa de los espejos', 'Preferente', 450.00, 40, 40, 'Asientos de platea.' UNION ALL
-         SELECT 'Clásico Regional de Fútbol', 'Gradas', 600.00, 200, 200, 'Acceso a gradas.' UNION ALL
-         SELECT 'Clásico Regional de Fútbol', 'Preferente', 900.00, 100, 100, 'Zona preferente.' UNION ALL
+         SELECT 'Noche de Espejos', 'General', 250.00, 100, 100, 'Entrada general.' UNION ALL
+         SELECT 'Noche de Espejos', 'Preferente', 450.00, 40, 40, 'Asientos de platea.' UNION ALL
+         SELECT 'Gran Concierto Regional', 'Gradas', 600.00, 200, 200, 'Acceso a gradas.' UNION ALL
+         SELECT 'Gran Concierto Regional', 'Preferente', 900.00, 100, 100, 'Zona preferente.' UNION ALL
          SELECT 'Concierto Acústico de Otoño', 'General', 180.00, 37, 40, 'Entrada general.' UNION ALL
          SELECT 'Festival Indie de Verano', 'General', 220.00, 58, 60, 'Entrada general.' UNION ALL
-         SELECT 'Taller de Stand-up', 'General', 150.00, 40, 40, 'Entrada general.' UNION ALL
+         SELECT 'Sesiones Acústicas en Vivo', 'General', 150.00, 40, 40, 'Entrada general.' UNION ALL
          SELECT 'Gran Final de Pop', 'General', 750.00, 96, 100, 'Entrada general.' UNION ALL
          SELECT 'Gran Final de Pop', 'Preferente', 1100.00, 40, 40, 'Zona preferente.' UNION ALL
-         SELECT 'Copa Valle de Baloncesto', 'General', 120.00, 99, 100, 'Entrada general.' UNION ALL
-         SELECT 'Copa Valle de Baloncesto', 'Preferente', 200.00, 40, 40, 'Zona preferente junto a la cancha.'
+         SELECT 'Copa Valle de Bandas', 'General', 120.00, 99, 100, 'Entrada general.' UNION ALL
+         SELECT 'Copa Valle de Bandas', 'Preferente', 200.00, 40, 40, 'Zona preferente junto al escenario.'
      ) d
          JOIN eventos e ON e.nombre = d.evento
 WHERE NOT EXISTS (SELECT 1 FROM boletos b WHERE b.evento_id = e.id AND b.tipo = d.tipo);
@@ -184,13 +184,28 @@ FROM (
          SELECT 'Noche de Rock en el Valle', 'Bruma Roja' UNION ALL
          SELECT 'Festival Electrónico Norte', 'Luna Eléctrica' UNION ALL
          SELECT 'Festival Electrónico Norte', 'Neón Desierto' UNION ALL
+         SELECT 'Noche de Espejos', 'Bruma Roja' UNION ALL
+         SELECT 'Noche de Espejos', 'Los Cuervos del Norte' UNION ALL
+         SELECT 'Noche de Espejos', 'Sofía Marea' UNION ALL
+         SELECT 'Noche de Espejos', 'Neón Desierto' UNION ALL
+         SELECT 'Gran Concierto Regional', 'Los Cuervos del Norte' UNION ALL
+         SELECT 'Gran Concierto Regional', 'Valeria Costa' UNION ALL
+         SELECT 'Gran Concierto Regional', 'Marcos Vidal' UNION ALL
+         SELECT 'Gran Concierto Regional', 'Dúo Aurora' UNION ALL
          SELECT 'Concierto Acústico de Otoño', 'Sofía Marea' UNION ALL
          SELECT 'Concierto Acústico de Otoño', 'Dúo Aurora' UNION ALL
          SELECT 'Festival Indie de Verano', 'Sofía Marea' UNION ALL
          SELECT 'Festival Indie de Verano', 'Valeria Costa' UNION ALL
+         SELECT 'Sesiones Acústicas en Vivo', 'Sofía Marea' UNION ALL
+         SELECT 'Sesiones Acústicas en Vivo', 'Dúo Aurora' UNION ALL
          SELECT 'Gran Final de Pop', 'Valeria Costa' UNION ALL
          SELECT 'Gran Final de Pop', 'Marcos Vidal' UNION ALL
-         SELECT 'Gran Final de Pop', 'Dúo Aurora'
+         SELECT 'Gran Final de Pop', 'Dúo Aurora' UNION ALL
+         SELECT 'Copa Valle de Bandas', 'Bruma Roja' UNION ALL
+         SELECT 'Copa Valle de Bandas', 'Neón Desierto' UNION ALL
+         SELECT 'Copa Valle de Bandas', 'Sofía Marea' UNION ALL
+         SELECT 'Copa Valle de Bandas', 'Marcos Vidal' UNION ALL
+         SELECT 'Copa Valle de Bandas', 'Dúo Aurora'
      ) d
          JOIN eventos e ON e.nombre = d.evento
          JOIN artistas a ON a.nombre = d.artista
@@ -232,7 +247,7 @@ SELECT DATE_SUB(NOW(), INTERVAL 2 DAY), 500.00, u.id, @pago FROM usuarios u WHER
 SET @compra := LAST_INSERT_ID();
 INSERT INTO tickets (codigo_qr, estado, compra_id, boleto_id, asiento_id)
 SELECT UUID(), 'CANCELADO', @compra, b.id, NULL FROM boletos b JOIN eventos e ON e.id = b.evento_id JOIN (SELECT 1 AS n UNION ALL SELECT 2) k
-WHERE e.nombre = 'La casa de los espejos' AND b.tipo = 'General' AND k.n <= 2 AND @sembrar = 1;
+WHERE e.nombre = 'Noche de Espejos' AND b.tipo = 'General' AND k.n <= 2 AND @sembrar = 1;
 
 INSERT INTO pagos (monto, metodo, estado) SELECT 360.00, 'Tarjeta', 'APROBADO' FROM DUAL WHERE @sembrar = 1;
 SET @pago := LAST_INSERT_ID();
@@ -277,7 +292,7 @@ SELECT DATE_SUB(NOW(), INTERVAL 12 DAY), 1200.00, u.id, @pago FROM usuarios u WH
 SET @compra := LAST_INSERT_ID();
 INSERT INTO tickets (codigo_qr, estado, compra_id, boleto_id, asiento_id)
 SELECT UUID(), 'CANCELADO', @compra, b.id, NULL FROM boletos b JOIN eventos e ON e.id = b.evento_id JOIN (SELECT 1 AS n UNION ALL SELECT 2) k
-WHERE e.nombre = 'Clásico Regional de Fútbol' AND b.tipo = 'Gradas' AND k.n <= 2 AND @sembrar = 1;
+WHERE e.nombre = 'Gran Concierto Regional' AND b.tipo = 'Gradas' AND k.n <= 2 AND @sembrar = 1;
 
 INSERT INTO pagos (monto, metodo, estado) SELECT 120.00, 'OXXO', 'PENDIENTE' FROM DUAL WHERE @sembrar = 1;
 SET @pago := LAST_INSERT_ID();
@@ -286,7 +301,7 @@ SELECT NOW(), 120.00, u.id, @pago FROM usuarios u WHERE u.correo = 'luis.hernand
 SET @compra := LAST_INSERT_ID();
 INSERT INTO tickets (codigo_qr, estado, compra_id, boleto_id, asiento_id)
 SELECT UUID(), 'VIGENTE', @compra, b.id, NULL FROM boletos b JOIN eventos e ON e.id = b.evento_id
-WHERE e.nombre = 'Copa Valle de Baloncesto' AND b.tipo = 'General' AND @sembrar = 1;
+WHERE e.nombre = 'Copa Valle de Bandas' AND b.tipo = 'General' AND @sembrar = 1;
 
 INSERT INTO cambios_evento (fecha_cambio, evento_id, organizador_id)
 SELECT DATE_SUB(NOW(), INTERVAL 3 DAY), e.id, e.organizador_id FROM eventos e WHERE e.nombre = 'Encuentro de música' AND @sembrar = 1;
@@ -299,9 +314,9 @@ INSERT INTO cambios_lugar (id, recinto_anterior_id, recinto_nuevo_id)
 SELECT LAST_INSERT_ID(), ra.id, e.recinto_id FROM eventos e JOIN recintos ra ON ra.nombre = 'Teatro Sonora' WHERE e.nombre = 'Noche de Rock en el Valle' AND @sembrar = 1;
 
 INSERT INTO cambios_evento (fecha_cambio, evento_id, organizador_id)
-SELECT DATE_SUB(NOW(), INTERVAL 6 DAY), e.id, e.organizador_id FROM eventos e WHERE e.nombre = 'La casa de los espejos' AND @sembrar = 1;
+SELECT DATE_SUB(NOW(), INTERVAL 6 DAY), e.id, e.organizador_id FROM eventos e WHERE e.nombre = 'Noche de Espejos' AND @sembrar = 1;
 INSERT INTO cambios_descripcion (id, valor_anterior, valor_nuevo)
-SELECT LAST_INSERT_ID(), 'Obra de teatro de suspenso.', e.descripcion FROM eventos e WHERE e.nombre = 'La casa de los espejos' AND @sembrar = 1;
+SELECT LAST_INSERT_ID(), 'Concierto psicodélico de una noche.', e.descripcion FROM eventos e WHERE e.nombre = 'Noche de Espejos' AND @sembrar = 1;
 
 SELECT 'usuarios' AS tabla, COUNT(*) AS registros FROM usuarios UNION ALL
 SELECT 'artistas', COUNT(*) FROM artistas UNION ALL

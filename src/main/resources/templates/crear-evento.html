@@ -28,10 +28,6 @@
                     <label for="descripcion">Descripción</label>
                     <textarea id="descripcion" name="descripcion" placeholder="Descripción completa del evento" th:text="${borrador.descripcion}"></textarea>
                 </div>
-                <div class="campo" id="campo4">
-                    <span>Seleccionar recinto y asignar artistas</span>
-                    <button class="boton secundario" type="submit" name="accion" value="recinto" formnovalidate>Seleccionar recinto</button>
-                </div>
                 <div class="campo" id="campo5">
                     <label for="fecha">Fecha del evento</label>
                     <input id="fecha" name="fecha" type="date" th:value="${borrador.fecha}" required>
@@ -39,6 +35,16 @@
                 <div class="campo" id="campo6">
                     <label for="hora">Hora de inicio</label>
                     <input id="hora" name="hora" type="time" th:value="${borrador.hora}" required>
+                </div>
+                <div class="campo" id="campo4">
+                    <span>Recinto</span>
+                    <button class="boton secundario" type="submit" name="accion" value="recinto" formnovalidate>Seleccionar recinto</button>
+                    <small class="suave" th:if="${recintoSeleccionado != null}" th:text="${recintoSeleccionado.nombre}">Foro Centro</small>
+                </div>
+                <div class="campo" id="campo8">
+                    <span>Artistas</span>
+                    <button class="boton secundario" type="submit" name="accion" value="artistas" formnovalidate>Seleccionar artistas</button>
+                    <small class="suave" th:if="${!#lists.isEmpty(borrador.artistaIds)}" th:text="${#lists.size(borrador.artistaIds)} + (${#lists.size(borrador.artistaIds)} == 1 ? ' artista seleccionado' : ' artistas seleccionados')">2 artistas seleccionados</small>
                 </div>
                 <div class="campo" id="campo7">
                     <label for="imagen">Imagen del evento</label>

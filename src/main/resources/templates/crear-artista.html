@@ -29,12 +29,12 @@
                     <option value="Electrónica" th:selected="${artista.generoMusical == 'Electrónica'}">Electrónica</option>
                 </select>
             </div>
-            <div class="campo">
+            <div class="campo fila-completa">
                 <label for="bio">Biografía</label>
                 <textarea id="bio" name="biografia" th:text="${artista.biografia}"
                           placeholder="Describe la trayectoria y propuesta musical del artista..."></textarea>
             </div>
-            <div class="campo">
+            <div class="campo fila-completa">
                 <span>Imagen</span>
                 <div class="zona-imagen">
                     <strong>Sin archivo seleccionado</strong>
@@ -44,8 +44,8 @@
             </div>
         </form>
         <div class="acciones horizontal">
-            <a class="boton secundario" th:href="@{/admin/artistas}">Cancelar</a>
             <button class="boton" type="submit" form="form-artista">Guardar</button>
+            <a class="boton secundario" th:href="@{/admin/artistas}">Cancelar</a>
         </div>
     </section>
 </main>

@@ -21,15 +21,15 @@
                     <dt>Boletos vendidos / ofertados</dt>
                     <dd th:text="${boletosVendidos} + ' / ' + ${capacidadOfertada}">0 / 0 </dd>
                 </div>
-                <div class="caja">
+                <div class="caja tercio">
                     <dt>Eventos en venta</dt>
                     <dd th:text="${eventosActivos}">0</dd>
                 </div>
-                <div class="caja">
+                <div class="caja tercio">
                     <dt>Eventos pausados</dt>
                     <dd th:text="${eventosPausados}">0</dd>
                 </div>
-                <div class="caja">
+                <div class="caja tercio">
                     <dt>Eventos cancelados</dt>
                     <dd th:text="${eventosCancelados}">0</dd>
                 </div>
@@ -62,7 +62,7 @@
             </div>
         </section>
 
-        <form th:action="@{/admin/eventos}" method="get">
+        <form id="filtros-catalogo" th:action="@{/admin/eventos#filtros-catalogo}" method="get">
             <div class="campo">
                 <label for="buscar">Buscar</label>
                 <input id="buscar" name="buscar" type="search" placeholder="Buscar por evento, recinto u organizador..." th:value="${busquedaActual}">
@@ -99,7 +99,7 @@
             </section>
 
             <div class="acciones" th:if="${hayFiltros}">
-                <a class="boton secundario" th:href="@{/admin/eventos}">Limpiar filtros</a>
+                <a class="boton secundario" th:href="@{/admin/eventos#filtros-catalogo}">Limpiar filtros</a>
             </div>
         </form>
 

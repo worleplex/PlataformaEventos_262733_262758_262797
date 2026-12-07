@@ -28,7 +28,7 @@
         <h2>Descripción</h2>
         <p th:text="${#strings.isEmpty(evento.descripcion)} ? 'Este evento no tiene descripción.' : ${evento.descripcion}"></p>
 
-        <div class="caja">
+        <div class="caja caja-organizador">
             <small>Organizador</small>
             <h3 th:text="${evento.organizador.nombre}"></h3>
             <small th:text="${eventosRealizados} + ' eventos realizados · ' + ${evento.organizador.correo}"></small>
