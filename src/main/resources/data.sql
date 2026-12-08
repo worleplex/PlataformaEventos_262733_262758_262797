@@ -155,21 +155,21 @@ SELECT d.tipo, d.precio, d.disponibles, d.descripcion, d.total, e.id, z.id
 FROM (
          SELECT 'Encuentro de música' AS evento, 'VIP' AS tipo, 500.00 AS precio, 9 AS disponibles, 10 AS total, 'Primeras filas con acceso preferente.' AS descripcion UNION ALL
          SELECT 'Encuentro de música', 'General', 200.00, 48, 50, 'Entrada general al evento.' UNION ALL
-         SELECT 'Noche de Rock en el Valle', 'General', 350.00, 97, 100, 'Entrada general al evento.' UNION ALL
-         SELECT 'Noche de Rock en el Valle', 'Preferente', 650.00, 40, 40, 'Zona preferente cerca del escenario.' UNION ALL
-         SELECT 'Festival Electrónico Norte', 'General', 1200.00, 200, 200, 'Acceso general al festival.' UNION ALL
-         SELECT 'Festival Electrónico Norte', 'VIP', 2500.00, 60, 60, 'Zona VIP con barra libre y vista privilegiada.' UNION ALL
-         SELECT 'Noche de Espejos', 'General', 250.00, 100, 100, 'Entrada general.' UNION ALL
+         SELECT 'Noche de Rock en el Valle', 'General', 350.00, 67, 70, 'Entrada general al evento.' UNION ALL
+         SELECT 'Noche de Rock en el Valle', 'Preferente', 650.00, 0, 0, 'Zona preferente cerca del escenario.' UNION ALL
+         SELECT 'Festival Electrónico Norte', 'General', 1200.00, 20, 20, 'Acceso general al festival.' UNION ALL
+         SELECT 'Festival Electrónico Norte', 'VIP', 2500.00, 20, 20, 'Zona VIP con barra libre y vista privilegiada.' UNION ALL
+         SELECT 'Noche de Espejos', 'General', 250.00, 40, 40, 'Entrada general.' UNION ALL
          SELECT 'Noche de Espejos', 'Preferente', 450.00, 40, 40, 'Asientos de platea.' UNION ALL
-         SELECT 'Gran Concierto Regional', 'Gradas', 600.00, 200, 200, 'Acceso a gradas.' UNION ALL
-         SELECT 'Gran Concierto Regional', 'Preferente', 900.00, 100, 100, 'Zona preferente.' UNION ALL
+         SELECT 'Gran Concierto Regional', 'Gradas', 600.00, 0, 0, 'Acceso a gradas.' UNION ALL
+         SELECT 'Gran Concierto Regional', 'Preferente', 900.00, 40, 40, 'Zona preferente.' UNION ALL
          SELECT 'Concierto Acústico de Otoño', 'General', 180.00, 37, 40, 'Entrada general.' UNION ALL
-         SELECT 'Festival Indie de Verano', 'General', 220.00, 58, 60, 'Entrada general.' UNION ALL
+         SELECT 'Festival Indie de Verano', 'General', 220.00, 48, 50, 'Entrada general.' UNION ALL
          SELECT 'Sesiones Acústicas en Vivo', 'General', 150.00, 40, 40, 'Entrada general.' UNION ALL
-         SELECT 'Gran Final de Pop', 'General', 750.00, 96, 100, 'Entrada general.' UNION ALL
+         SELECT 'Gran Final de Pop', 'General', 750.00, 36, 40, 'Entrada general.' UNION ALL
          SELECT 'Gran Final de Pop', 'Preferente', 1100.00, 40, 40, 'Zona preferente.' UNION ALL
-         SELECT 'Copa Valle de Bandas', 'General', 120.00, 99, 100, 'Entrada general.' UNION ALL
-         SELECT 'Copa Valle de Bandas', 'Preferente', 200.00, 40, 40, 'Zona preferente junto al escenario.'
+         SELECT 'Copa Valle de Bandas', 'General', 120.00, 19, 20, 'Entrada general.' UNION ALL
+         SELECT 'Copa Valle de Bandas', 'Preferente', 200.00, 20, 20, 'Zona preferente junto al escenario.'
      ) d
          JOIN eventos e ON e.nombre = d.evento
          JOIN recintos r ON r.id = e.recinto_id

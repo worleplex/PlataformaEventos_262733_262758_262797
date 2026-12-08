@@ -11,7 +11,7 @@
                 <dd th:text="${b.vendidos}">1</dd>
             </div>
         </dl>
-        <section class="tarjeta" th:with="capacidad=${evento.recinto.croquis.capacidad}, restante=${evento.recinto.croquis.capacidad - evento.boletosVendidos}">
+        <section class="tarjeta" th:with="capacidad=${evento.recinto.croquis.capacidad}, restante=${evento.boletosDisponibles}">
             <div class="info">
                 <h3>Capacidad restante</h3>
                 <p class="cifra" th:text="|${restante} de ${capacidad}|">58 de 60</p>

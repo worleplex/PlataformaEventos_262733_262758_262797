@@ -90,4 +90,12 @@ public class Evento {
         boletos.add(boleto);
         boleto.setEvento(this);
     }
+
+    public int getBoletosDisponibles() {
+        return boletos.stream()
+                .map(Boleto::getDisponibles)
+                .filter(Objects::nonNull)
+                .mapToInt(Integer::intValue)
+                .sum();
+    }
 }

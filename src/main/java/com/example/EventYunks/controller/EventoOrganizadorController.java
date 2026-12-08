@@ -5,6 +5,7 @@ import com.example.EventYunks.dto.EventoBorradorDTO;
 import com.example.EventYunks.model.Evento;
 import com.example.EventYunks.model.Organizador;
 import com.example.EventYunks.model.Recinto;
+import com.example.EventYunks.model.Zona;
 import com.example.EventYunks.model.enums.EstadoEvento;
 import com.example.EventYunks.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -197,10 +198,9 @@ public class EventoOrganizadorController {
         if (recinto == null) {
             return REDIRECT_PASO_RECINTO + "?error=sinRecinto";
         }
-        int zonas = recinto.getCroquis().getZonas().size();
         List<String> errores = new ArrayList<>();
-        for (int i = 0; i < zonas; i++) {
-            BoletoBorradorDTO b = i < borrador.getBoletos().size() ? borrador.getBoletos().get(i) : null;
+        for (Zona zona : recinto.getCroquis().getZonas()) {
+            BoletoBorradorDTO b = borrador.boletoDeZona(zona.getId());
             if (b == null || b.getTipo() == null || b.getPrecio() == null || b.getCantidad() == null) {
                 errores.add("Captura nombre, precio y capacidad del boleto de cada zona del recinto.");
                 break;

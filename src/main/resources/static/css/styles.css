@@ -170,18 +170,6 @@ nav a {
     flex-direction: column;
 }
 
-.tabs-1{
-    display: flex;
-    text-align: center;
-    gap: 4px;
-    padding: 4px;
-    margin: 16px 0;
-    background: var(--seccion);
-    border: 1px solid var(--borde);
-    border-radius: 8px;
-    flex-direction: column;
-}
-
 .tabs a,
 .tabs button {
     flex: 1;
@@ -1370,6 +1358,18 @@ button.tarjeta.fila {
     color: inherit;
     text-align: left;
     cursor: pointer;
+}
+
+.tabs-1{
+    display: flex;
+    text-align: center;
+    gap: 4px;
+    padding: 4px;
+    margin: 16px 0;
+    background: var(--seccion);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    flex-direction: column;
 }
 
 #filtros-catalogo {

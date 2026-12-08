@@ -170,13 +170,16 @@ public class EventoService {
         evento.setUrlImagen(urlImagen);
         evento.setEstado(estado);
         evento.setOrganizador(organizador);
-        evento.setRecinto(recintoRepository.findById(borrador.getRecintoId()).orElseThrow());
+        Recinto recintoEvento = recintoRepository.findById(borrador.getRecintoId()).orElseThrow();
+        evento.setRecinto(recintoEvento);
         evento.setArtistas(new ArrayList<>(artistaRepository.findAllById(borrador.getArtistaIds())));
+        Map<Long, Zona> zonas = zonasPorId(recintoEvento);
         for (BoletoBorradorDTO b : borrador.getBoletos()) {
             if (!tieneDatos(b)) {
                 continue;
             }
             Boleto boleto = new Boleto();
+            boleto.setZona(zonas.get(b.getZonaId()));
             boleto.setTipo(b.getTipo());
             boleto.setPrecio(b.getPrecio());
             boleto.setCantidadTotal(b.getCantidad());
@@ -229,7 +232,7 @@ public class EventoService {
         evento.setEstado(estadoFinal);
         evento.getArtistas().clear();
         evento.getArtistas().addAll(artistaRepository.findAllById(borrador.getArtistaIds()));
-        sincronizarBoletos(evento, borrador.getBoletos());
+        sincronizarBoletos(evento, borrador.getBoletos(), recintoNuevo);
 
         return eventoRepository.save(evento);
     }
@@ -260,7 +263,12 @@ public class EventoService {
             cambioEventoRepository.save(cambio);
         }
     }
-    private void sincronizarBoletos(Evento evento, List<BoletoBorradorDTO> filas) {
+    private Map<Long, Zona> zonasPorId(Recinto recinto) {
+        return recinto.getCroquis().getZonas().stream().collect(Collectors.toMap(Zona::getId, z -> z));
+    }
+
+    private void sincronizarBoletos(Evento evento, List<BoletoBorradorDTO> filas, Recinto recinto) {
+        Map<Long, Zona> zonas = zonasPorId(recinto);
         Map<Long, Boleto> existentes = evento.getBoletos().stream().collect(Collectors.toMap(Boleto::getId, b -> b));
         Set<Long> conservados = new HashSet<>();
         for (BoletoBorradorDTO fila : filas) {
@@ -276,6 +284,7 @@ public class EventoService {
                 conservados.add(boleto.getId());
                 boleto.setCantidadDisponibles(Math.max(0, fila.getCantidad() - boleto.getVendidos()));
             }
+            boleto.setZona(zonas.get(fila.getZonaId()));
             boleto.setTipo(fila.getTipo());
             boleto.setPrecio(fila.getPrecio());
             boleto.setCantidadTotal(fila.getCantidad());
