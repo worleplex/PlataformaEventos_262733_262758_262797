@@ -15,6 +15,6 @@ public class BoletoBorradorDTO implements Serializable {
     private BigDecimal precio;
     private Integer cantidad;
     private String descripcion;
-
+    private Long zonaId;
     private Long boletoId;
 }

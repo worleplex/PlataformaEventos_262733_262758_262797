@@ -61,8 +61,8 @@ FROM (
      ) d
 WHERE NOT EXISTS (SELECT 1 FROM croquis c WHERE c.nombre = d.nombre);
 
--- La API empareja cada zona con su boleto por NOMBRE (zona.nombre = boleto.tipo, sin importar mayúsculas ni acentos),
--- así que las zonas se llaman como los tipos de boleto de los eventos que usan ese croquis.
+-- Cada boleto se liga a su zona por llave foránea (boletos.zona_id). Aquí las zonas se nombran igual que los tipos
+-- de boleto sembrados solo para poder resolver zona_id al insertar los datos de ejemplo.
 -- "ord" fija el orden de inserción (y por lo tanto de los ids) para que los asientos de Foro Centro sean:
 --   VIP: 1-10 (A1-A5 = 1-5, B1-B5 = 6-10)   General: 11-60 (A1-A10 = 11-20, ...)
 INSERT INTO zonas (nombre, croquis_id)
@@ -150,8 +150,8 @@ SELECT 'Copa Valle de Bandas', 'Concierto de bandas y solistas de la región que
 WHERE NOT EXISTS (SELECT 1 FROM eventos e WHERE e.nombre = d.nombre)
 ORDER BY d.ord;
 
-INSERT INTO boletos (tipo, precio, cantidad_disponibles, descripcion, cantidad_total, evento_id)
-SELECT d.tipo, d.precio, d.disponibles, d.descripcion, d.total, e.id
+INSERT INTO boletos (tipo, precio, cantidad_disponibles, descripcion, cantidad_total, evento_id, zona_id)
+SELECT d.tipo, d.precio, d.disponibles, d.descripcion, d.total, e.id, z.id
 FROM (
          SELECT 'Encuentro de música' AS evento, 'VIP' AS tipo, 500.00 AS precio, 9 AS disponibles, 10 AS total, 'Primeras filas con acceso preferente.' AS descripcion UNION ALL
          SELECT 'Encuentro de música', 'General', 200.00, 48, 50, 'Entrada general al evento.' UNION ALL
@@ -172,7 +172,17 @@ FROM (
          SELECT 'Copa Valle de Bandas', 'Preferente', 200.00, 40, 40, 'Zona preferente junto al escenario.'
      ) d
          JOIN eventos e ON e.nombre = d.evento
+         JOIN recintos r ON r.id = e.recinto_id
+         LEFT JOIN zonas z ON z.croquis_id = r.croquis_id AND z.nombre = d.tipo
 WHERE NOT EXISTS (SELECT 1 FROM boletos b WHERE b.evento_id = e.id AND b.tipo = d.tipo);
+
+-- Rellena zona_id en boletos que ya existían de ejecuciones anteriores
+UPDATE boletos b
+JOIN eventos e  ON e.id = b.evento_id
+JOIN recintos r ON r.id = e.recinto_id
+JOIN zonas z    ON z.croquis_id = r.croquis_id AND z.nombre = b.tipo
+SET b.zona_id = z.id
+WHERE b.zona_id IS NULL;
 
 INSERT INTO evento_artista (evento_id, artista_id)
 SELECT e.id, a.id

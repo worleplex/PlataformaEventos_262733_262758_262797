@@ -83,11 +83,18 @@ public class EventoBorradorDTO implements Serializable {
                     fila.setPrecio(boleto.getPrecio());
                     fila.setCantidad(boleto.getCantidadTotal());
                     fila.setDescripcion(boleto.getDescripcion());
+                    fila.setZonaId(boleto.getZona() != null ? boleto.getZona().getId() : null);
                     borrador.boletos.add(fila);
                 });
         for (Artista artista : evento.getArtistas()) {
             borrador.artistaIds.add(artista.getId());
         }
         return borrador;
+    }
+
+    public BoletoBorradorDTO boletoDeZona(Long zonaId) {
+        return boletos.stream()
+                .filter(b -> Objects.equals(b.getZonaId(), zonaId))
+                .findFirst().orElse(null);
     }
 }

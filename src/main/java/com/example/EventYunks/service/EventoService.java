@@ -94,6 +94,10 @@ public class EventoService {
         if (recinto == null) {
             errores.add("Selecciona un recinto para el evento.");
         }
+
+        Set<Long> zonasValidas = recinto == null ? Set.of() : recinto.getCroquis().getZonas().stream().map(Zona::getId).collect(Collectors.toSet());
+        Set<Long> zonasUsadas = new HashSet<>();
+
         //la nueva validación valida que el evento a crear o editar no se empalme con otro ya existente, es decir
         // que no te permita persistir un evento que tenga la misma fecha y el mismo recinto que otro ya existente.
         if (publicar && recinto != null && borrador.getFecha() != null && borrador.getHora() != null) {
@@ -112,6 +116,11 @@ public class EventoService {
                 continue;
             }
             capturados++;
+            if (b.getZonaId() == null || !zonasValidas.contains(b.getZonaId())) {
+                errores.add("Cada boleto debe estar ligado a una zona del recinto seleccionado.");
+            } else if (!zonasUsadas.add(b.getZonaId())) {
+                errores.add("Solo puede haber un tipo de boleto por zona.");
+            }
             if (b.getTipo() == null || b.getPrecio() == null || b.getCantidad() == null) {
                 errores.add("El boleto  necesita nombre, precio y cantidad.");
             } else if (b.getPrecio().signum() < 0 || b.getCantidad() < 0) {

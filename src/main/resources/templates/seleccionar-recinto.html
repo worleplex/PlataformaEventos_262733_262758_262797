@@ -52,24 +52,25 @@
 
     <form th:if="${recintoSeleccionado != null}" th:action="@{/organizador/eventos/nuevo/recinto}" method="post">
         <div class="rejilla">
-            <details th:each="zona, i : ${recintoSeleccionado.croquis.zonas}" th:open="${i.first or errores != null}">
+            <details th:each="zona, i : ${recintoSeleccionado.croquis.zonas}" th:open="${i.first or errores != null}" th:with="fila=${borrador.boletoDeZona(zona.id)}">
                 <summary th:text="${zona.nombre}">Sección 1</summary>
-                <input type="hidden" th:name="|boletos[${i.index}].boletoId|" th:value="${borrador.boletos.size() > i.index ? borrador.boletos[i.index].boletoId : null}">
+                <input type="hidden" th:name="|boletos[${i.index}].zonaId|" th:value="${zona.id}">
+                <input type="hidden" th:name="|boletos[${i.index}].boletoId|" th:value="${fila?.boletoId}">
                 <div class="campo">
                     <label th:for="|boleto-${i.index}|">Nombre del boleto</label>
-                    <input th:id="|boleto-${i.index}|" th:name="|boletos[${i.index}].tipo|" type="text" placeholder="Ej. VIP" th:value="${borrador.boletos.size() > i.index ? borrador.boletos[i.index].tipo : null}">
+                    <input th:id="|boleto-${i.index}|" th:name="|boletos[${i.index}].tipo|" type="text" placeholder="Ej. VIP" th:value="${fila?.tipo}">
                 </div>
                 <div class="campo">
                     <label th:for="|precio-${i.index}|">Precio ($)</label>
-                    <input th:id="|precio-${i.index}|" th:name="|boletos[${i.index}].precio|" type="number" min="0" step="0.01" placeholder="Ej. 500" th:value="${borrador.boletos.size() > i.index ? borrador.boletos[i.index].precio : null}">
+                    <input th:id="|precio-${i.index}|" th:name="|boletos[${i.index}].precio|" type="number" min="0" step="0.01" placeholder="Ej. 500" th:value="${fila?.precio}">
                 </div>
                 <div class="campo">
                     <label th:for="|cantidad-${i.index}|">Capacidad máxima de ese tipo</label>
-                    <input th:id="|cantidad-${i.index}|" th:name="|boletos[${i.index}].cantidad|" type="number" min="1" placeholder="Ej. 10" th:value="${borrador.boletos.size() > i.index ? borrador.boletos[i.index].cantidad : null}">
+                    <input th:id="|cantidad-${i.index}|" th:name="|boletos[${i.index}].cantidad|" type="number" min="1" placeholder="Ej. 10" th:value="${fila?.cantidad}">
                 </div>
                 <div class="campo">
                     <label th:for="|beneficios-${i.index}|">Descripción de beneficios</label>
-                    <textarea th:id="|beneficios-${i.index}|" th:name="|boletos[${i.index}].descripcion|" placeholder="Descripción de beneficios" th:text="${borrador.boletos.size() > i.index ? borrador.boletos[i.index].descripcion : null}"></textarea>
+                    <textarea th:id="|beneficios-${i.index}|" th:name="|boletos[${i.index}].descripcion|" placeholder="Descripción de beneficios" th:text="${fila?.descripcion}"></textarea>
                 </div>
             </details>
         </div>

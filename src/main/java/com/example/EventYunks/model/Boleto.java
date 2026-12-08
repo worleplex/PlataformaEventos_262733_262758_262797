@@ -45,6 +45,10 @@ public class Boleto {
     @JoinColumn(name = "evento_id", nullable = false)
     private Evento evento;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "zona_id")
+    private Zona zona;
+
     @OneToMany(mappedBy = "boleto")
     private List<Ticket> tickets = new ArrayList<>();
 
